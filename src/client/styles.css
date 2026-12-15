@@ -1,0 +1,35 @@
+:root {
+  --bg: #f6f7f9; --card: #fff; --text: #1b1f24; --muted: #667085; --line: #e2e5ea;
+  --bad: #b42318; --bad-bg: #fef3f2; --good: #067647; --accent: #1d4ed8;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111418; --card: #1a1f26; --text: #e8eaed; --muted: #98a2b3; --line: #2b323b;
+    --bad: #fda29b; --bad-bg: #3a1a18; --good: #75e0a7; --accent: #8ab4ff; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1.5rem; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+main { max-width: 64rem; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 1.5rem; }
+h2 { margin: 0; font-size: .85rem; font-weight: 600; color: var(--muted); }
+p { margin: .25rem 0; }
+select { font: inherit; padding: .35rem .5rem; }
+.muted { color: var(--muted); font-size: .85rem; }
+.alert { background: var(--bad-bg); color: var(--bad); padding: .75rem 1rem; border-radius: 8px; margin: 1rem 0 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.value { font-size: 2rem; font-weight: 700; margin: .25rem 0; }
+.delta { font-size: .85rem; }
+.delta.bad { color: var(--bad); } .delta.good { color: var(--good); } .delta.flat { color: var(--muted); }
+.scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: .6rem .75rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+tr:last-child td { border-bottom: 0; }
+tr.flagged { background: var(--bad-bg); }
+.link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; }
+.badge { margin-left: .5rem; padding: .1rem .45rem; border-radius: 999px; background: var(--bad); color: var(--bg); font-size: .7rem; font-weight: 700; }
+.spark { color: var(--accent); display: block; }
+.notes { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
+.notes summary { cursor: pointer; }
